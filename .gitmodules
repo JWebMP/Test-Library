@@ -1,4 +1,4 @@
 [submodule "rules"]
 	path = rules
 	url = https://github.com/GuicedEE/ai-rules.git
-	branch = master
+	branch = main
