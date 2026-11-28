@@ -28,17 +28,17 @@
     <dependencies>
 
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>inject</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>uadetector-core</artifactId>
         </dependency>
 
         <dependency>
-            <groupId>com.guicedee.modules.services</groupId>
+            <groupId>guiced.net.services</groupId>
             <artifactId>uadetector-resources</artifactId>
         </dependency>
 
@@ -108,7 +108,7 @@
         </dependency>-->
 
         <dependency>
-            <groupId>com.guicedee</groupId>
+            <groupId>guiced.net</groupId>
             <artifactId>web</artifactId>
         </dependency>
 
@@ -118,8 +118,8 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
-                <artifactId>guicedee-bom</artifactId>
+                <groupId>guiced.net</groupId>
+                <artifactId>bom</artifactId>
                 <type>pom</type>
                 <scope>import</scope>
                 <version>${guicedee.version}</version>
@@ -130,7 +130,7 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>com.guicedee.maven</groupId>
+                <groupId>guiced.net.maven</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
             </plugin>
             <plugin>
