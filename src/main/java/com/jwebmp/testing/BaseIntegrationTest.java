@@ -1,7 +1,7 @@
 package com.jwebmp.testing;
 
 import com.guicedee.guicedinjection.GuiceContext;
-//import com.jwebmp.testing.browserstack.BrowserStackLocalExtension;
+// import com.jwebmp.testing.browserstack.BrowserStackLocalExtension;
 import io.vertx.core.http.HttpServer;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -25,22 +25,18 @@ import java.net.http.HttpResponse;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-//@ExtendWith(BrowserStackLocalExtension.class)
-public abstract class BaseIntegrationTest implements com.guicedee.vertx.web.spi.VertxHttpServerConfigurator
-{
+// @ExtendWith(BrowserStackLocalExtension.class)
+public abstract class BaseIntegrationTest implements com.guicedee.vertx.web.spi.VertxHttpServerConfigurator {
     @BeforeAll
-    static void injectContext()
-    {
+    static void injectContext() {
         // Ensure Guice injection runs before any BrowserStack Local tunnel usage
-        GuiceContext.instance()
-                    .inject();
+        GuiceContext.instance().inject();
         System.setProperty("HTTP_ENABLED", "true");
     }
 
     @Test
     @DisplayName("BrowserStack Local Tunnel Smoke")
-    public void localTunnelSmoke()
-    {
+    public void localTunnelSmoke() {
         // No WebDriver here. If the extension starts successfully, the tunnel is up.
         // Tests that actually use BrowserStack should live in modules that depend on Selenium.
     }
@@ -51,7 +47,8 @@ public abstract class BaseIntegrationTest implements com.guicedee.vertx.web.spi.
      * Subclasses can simply call runHttpServerSmoke() in their tests.
      */
     protected void runHttpServerSmoke(String mustContainText) throws Exception {
-        com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(new InetSocketAddress(0), 0);
+        com.sun.net.httpserver.HttpServer server =
+                com.sun.net.httpserver.HttpServer.create(new InetSocketAddress(0), 0);
         server.createContext("/", new StaticHtmlHandler(htmlSupplier()));
         server.setExecutor(null);
         server.start();
@@ -59,8 +56,14 @@ public abstract class BaseIntegrationTest implements com.guicedee.vertx.web.spi.
         String url = "http://127.0.0.1:" + port + "/";
         System.out.println("[BaseIT] Serving test page at: " + url);
         try {
-            HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
-            HttpRequest req = HttpRequest.newBuilder().uri(URI.create(url)).timeout(Duration.ofSeconds(10)).GET().build();
+            HttpClient client = HttpClient.newBuilder()
+                    .connectTimeout(Duration.ofSeconds(10))
+                    .build();
+            HttpRequest req = HttpRequest.newBuilder()
+                    .uri(URI.create(url))
+                    .timeout(Duration.ofSeconds(10))
+                    .GET()
+                    .build();
             long t0 = System.nanoTime();
             HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             long elapsedMs = (System.nanoTime() - t0) / 1_000_000;
@@ -72,12 +75,14 @@ public abstract class BaseIntegrationTest implements com.guicedee.vertx.web.spi.
             assertTrue(ct.toLowerCase().contains("text/html"), "Content-Type should be text/html, was: " + ct);
 
             String body = resp.body();
-            System.out.println("[BaseIT] Received HTML (truncated 300 chars):\n" + body.substring(0, Math.min(300, body.length())));
+            System.out.println("[BaseIT] Received HTML (truncated 300 chars):\n"
+                    + body.substring(0, Math.min(300, body.length())));
             if (mustContainText != null && !mustContainText.isBlank()) {
                 assertTrue(body.contains(mustContainText), "Served HTML should contain '" + mustContainText + "'");
             }
             String lower = body.toLowerCase();
-            assertTrue(lower.contains("<body") && lower.contains("</body>"), "Served HTML should include a body element");
+            assertTrue(
+                    lower.contains("<body") && lower.contains("</body>"), "Served HTML should include a body element");
 
             // Optional BrowserStack SDK-style validation (no-op when not configured)
             maybeValidateWithBrowserStackSDK(url, resp);
@@ -87,16 +92,13 @@ public abstract class BaseIntegrationTest implements com.guicedee.vertx.web.spi.
         }
     }
 
-    public void startServer()
-    {
+    public void startServer() {
         // Placeholder for servers the integrator may start before tests.
     }
 
     @Override
-    public HttpServer builder(HttpServer builder)
-    {
-        builder.requestHandler(req -> req.response()
-                                         .end(htmlSupplier()));
+    public HttpServer builder(HttpServer builder) {
+        builder.requestHandler(req -> req.response().end(htmlSupplier()));
         return builder;
     }
 
@@ -105,12 +107,18 @@ public abstract class BaseIntegrationTest implements com.guicedee.vertx.web.spi.
     /** Simple handler that serves a fixed HTML payload. */
     private static class StaticHtmlHandler implements HttpHandler {
         private final byte[] payload;
-        StaticHtmlHandler(String html) { this.payload = html.getBytes(StandardCharsets.UTF_8); }
+
+        StaticHtmlHandler(String html) {
+            this.payload = html.getBytes(StandardCharsets.UTF_8);
+        }
+
         @Override
         public void handle(HttpExchange exchange) throws IOException {
             exchange.getResponseHeaders().add("Content-Type", "text/html; charset=UTF-8");
             exchange.sendResponseHeaders(200, payload.length);
-            try (OutputStream os = exchange.getResponseBody()) { os.write(payload); }
+            try (OutputStream os = exchange.getResponseBody()) {
+                os.write(payload);
+            }
         }
     }
 
@@ -129,7 +137,8 @@ public abstract class BaseIntegrationTest implements com.guicedee.vertx.web.spi.
             // Minimal validations that would typically be captured by SDK or network logs
             System.out.println("[BaseIT] [BS-SDK] Validating page URL: " + url);
             System.out.println("[BaseIT] [BS-SDK] Status: " + resp.statusCode());
-            System.out.println("[BaseIT] [BS-SDK] Content-Type: " + resp.headers().firstValue("content-type").orElse(""));
+            System.out.println("[BaseIT] [BS-SDK] Content-Type: "
+                    + resp.headers().firstValue("content-type").orElse(""));
             // Here one could add calls to SDK/WebDriver to setStatus or attach logs when available
         } catch (Throwable t) {
             System.out.println("[BaseIT] BrowserStack SDK validation encountered an error: " + t);

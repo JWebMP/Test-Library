@@ -1,21 +1,16 @@
 package com.jwebmp.testing;
 
-
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 
-public interface IBaseTest
-{
+public interface IBaseTest {
     @AfterAll
-    static void tearDownAll()
-    {
-    }
+    static void tearDownAll() {}
 
     @BeforeAll
-    static void initializeAll()
-    {
+    static void initializeAll() {
         System.out.println("Initializing All");
         System.setErr(System.out);
     }
@@ -27,6 +22,4 @@ public interface IBaseTest
 
     @BeforeEach
     void initialize();
-
-
 }
