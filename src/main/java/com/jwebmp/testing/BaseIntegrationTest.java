@@ -48,17 +48,16 @@ public abstract class BaseIntegrationTest implements com.guicedee.vertx.web.spi.
      */
     protected void runHttpServerSmoke(String mustContainText) throws Exception {
         com.sun.net.httpserver.HttpServer server =
-                com.sun.net.httpserver.HttpServer.create(new InetSocketAddress(0), 0);
+                com.sun.net.httpserver.HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/", new StaticHtmlHandler(htmlSupplier()));
         server.setExecutor(null);
         server.start();
         int port = server.getAddress().getPort();
         String url = "http://127.0.0.1:" + port + "/";
         System.out.println("[BaseIT] Serving test page at: " + url);
-        try {
-            HttpClient client = HttpClient.newBuilder()
+        try (HttpClient client = HttpClient.newBuilder()
                     .connectTimeout(Duration.ofSeconds(10))
-                    .build();
+                    .build()) {
             HttpRequest req = HttpRequest.newBuilder()
                     .uri(URI.create(url))
                     .timeout(Duration.ofSeconds(10))
