@@ -1,0 +1,11 @@
+{
+  "name": "jwebmp-browser-harness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Headless-browser verification harness for JWebMP plugins: serves a Java-rendered fixture page plus its npm assets and drives it in a real Chrome.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}
